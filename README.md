@@ -1,5 +1,7 @@
 # Geothermal heating and cooling design
 
+Second place, 2026 SPE Europe Energy GeoHackathon (solo entry, team GeoAgent).
+
 My code for the 2026 SPE Europe Energy GeoHackathon Express Edition. It checks
 and simulates a geothermal plant with one to three doublets that supplies
 district heating at 100 °C and cooling at 20 °C.

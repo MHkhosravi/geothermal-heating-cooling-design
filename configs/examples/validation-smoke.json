@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "name": "synthetic-validation-smoke",
+    "status": "synthetic-not-for-simulation",
+    "source": "local project scaffold",
+    "units": {
+      "flow_rate": "m3/s",
+      "pressure": "bar",
+      "temperature": "degC"
+    }
+  },
+  "components": {
+    "sum": {
+      "type": "adder",
+      "parameters": {
+        "num_inputs": 2
+      }
+    }
+  },
+  "boundary_inputs": [
+    {
+      "component": "sum",
+      "key": "input_0",
+      "value": 0.0
+    },
+    {
+      "component": "sum",
+      "key": "input_1",
+      "value": 0.0
+    }
+  ],
+  "connections": []
+}
+

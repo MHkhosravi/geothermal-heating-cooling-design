@@ -1,0 +1,381 @@
+{
+  "metadata": {
+    "name": "Candidate B: 2-Doublet High-Efficiency Cascade Plant",
+    "doublets_count": 2,
+    "description": "Reference 2-doublet configuration with primary heat exchanger, heat pump upgrade cascade to 100 C, co-produced gas CHP, and 5.8 MW absorption chiller."
+  },
+  "components": {
+    "producer_well_1": {
+      "type": "producer_well",
+      "parameters": {
+        "reservoir_pressure_bar": 250.0,
+        "productivity_index_m3h_per_bar": 12.6,
+        "max_flow_rate_m3h": 300.0,
+        "trajectory_table": [
+          {
+            "MD": 0.0,
+            "TVD": 0.0,
+            "ID": 0.216
+          },
+          {
+            "MD": 2500.0,
+            "TVD": 2500.0,
+            "ID": 0.216
+          }
+        ],
+        "esp_depth_m": 650,
+        "esp": {
+          "no_stages": 10,
+          "head_coeff": [
+            83.08389282,
+            -0.000460444,
+            -1.19e-07,
+            1.69e-11,
+            -6.36e-16,
+            6.69e-21
+          ],
+          "power_coeff": [
+            10.02089977,
+            -0.000160233,
+            6.52e-08,
+            -2.13e-12,
+            1.71e-17,
+            1.38e-23
+          ],
+          "electricity_emission_factor": 0.3
+        },
+        "esp_freq_hz": 65
+      }
+    },
+    "producer_well_2": {
+      "type": "producer_well",
+      "parameters": {
+        "reservoir_pressure_bar": 250.0,
+        "productivity_index_m3h_per_bar": 12.6,
+        "max_flow_rate_m3h": 300.0,
+        "trajectory_table": [
+          {
+            "MD": 0.0,
+            "TVD": 0.0,
+            "ID": 0.216
+          },
+          {
+            "MD": 2500.0,
+            "TVD": 2500.0,
+            "ID": 0.216
+          }
+        ],
+        "esp_depth_m": 650,
+        "esp": {
+          "no_stages": 10,
+          "head_coeff": [
+            83.08389282,
+            -0.000460444,
+            -1.19e-07,
+            1.69e-11,
+            -6.36e-16,
+            6.69e-21
+          ],
+          "power_coeff": [
+            10.02089977,
+            -0.000160233,
+            6.52e-08,
+            -2.13e-12,
+            1.71e-17,
+            1.38e-23
+          ],
+          "electricity_emission_factor": 0.3
+        },
+        "esp_freq_hz": 65
+      }
+    },
+    "producer_mixer": {
+      "type": "mixer",
+      "parameters": {
+        "num_inputs": 2
+      }
+    },
+    "separator": {
+      "type": "separator",
+      "parameters": {
+        "flow_resistance": 0.0,
+        "temperature_drop": 0.5,
+        "gas_water_ratio": 0.8,
+        "gas_density": 1.15
+      }
+    },
+    "primary_heat_exchanger": {
+      "type": "heat_exchanger",
+      "parameters": {
+        "flow_resistance": 0.0,
+        "flow_configuration": "counter",
+        "heat_transfer_coefficient": 500000.0,
+        "max_brine_cooling_c": 40.0
+      }
+    },
+    "heat_pump": {
+      "type": "heat_pump",
+      "parameters": {
+        "mode": "carnot",
+        "eta_carnot": 0.5,
+        "Th_out_target": 100.0,
+        "rho_h": 1000.0,
+        "rho_s": 1030.0,
+        "cp_h": 4184.0,
+        "cp_s": 4000.0,
+        "Ts_in_minimum": 40.0
+      }
+    },
+    "injector_splitter": {
+      "type": "splitter",
+      "parameters": {
+        "split_fractions": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "injector_well_1": {
+      "type": "injector_well",
+      "parameters": {
+        "reservoir_pressure_bar": 240.0,
+        "productivity_index_m3h_per_bar": 12.6,
+        "trajectory_table": [
+          {
+            "MD": 0.0,
+            "TVD": 0.0,
+            "ID": 0.216
+          },
+          {
+            "MD": 2500.0,
+            "TVD": 2500.0,
+            "ID": 0.216
+          }
+        ],
+        "injector_pump": {
+          "efficiency_factor": 0.7,
+          "electricity_emission_factor": 0.3
+        }
+      }
+    },
+    "injector_well_2": {
+      "type": "injector_well",
+      "parameters": {
+        "reservoir_pressure_bar": 240.0,
+        "productivity_index_m3h_per_bar": 12.6,
+        "trajectory_table": [
+          {
+            "MD": 0.0,
+            "TVD": 0.0,
+            "ID": 0.216
+          },
+          {
+            "MD": 2500.0,
+            "TVD": 2500.0,
+            "ID": 0.216
+          }
+        ],
+        "injector_pump": {
+          "efficiency_factor": 0.7,
+          "electricity_emission_factor": 0.3
+        }
+      }
+    }
+  },
+  "boundary_inputs": [
+    {
+      "component": "producer_well_1",
+      "key": "wellhead_pressure",
+      "value": 3.0
+    },
+    {
+      "component": "producer_well_1",
+      "key": "wellhead_temperature",
+      "value": 87.0
+    },
+    {
+      "component": "producer_well_2",
+      "key": "wellhead_pressure",
+      "value": 3.0
+    },
+    {
+      "component": "producer_well_2",
+      "key": "wellhead_temperature",
+      "value": 87.0
+    },
+    {
+      "component": "primary_heat_exchanger",
+      "key": "secondary_temperature_in",
+      "value": 55.0
+    },
+    {
+      "component": "primary_heat_exchanger",
+      "key": "secondary_flow_rate",
+      "value": 0.1
+    }
+  ],
+  "connections": [
+    {
+      "predecessor": "producer_well_1",
+      "successor": "producer_mixer",
+      "ports": [
+        [
+          "flow_rate_m3s",
+          "input_0_flow"
+        ],
+        [
+          "temperature_out",
+          "input_0_temperature"
+        ]
+      ]
+    },
+    {
+      "predecessor": "producer_well_2",
+      "successor": "producer_mixer",
+      "ports": [
+        [
+          "flow_rate_m3s",
+          "input_1_flow"
+        ],
+        [
+          "temperature_out",
+          "input_1_temperature"
+        ]
+      ]
+    },
+    {
+      "predecessor": "producer_mixer",
+      "successor": "separator",
+      "ports": [
+        [
+          "flow",
+          "flow_rate"
+        ],
+        [
+          "temperature",
+          "temperature"
+        ]
+      ]
+    },
+    {
+      "predecessor": "producer_well_1",
+      "successor": "separator",
+      "ports": [
+        [
+          "pressure_out",
+          "pressure"
+        ]
+      ]
+    },
+    {
+      "predecessor": "separator",
+      "successor": "primary_heat_exchanger",
+      "ports": [
+        [
+          "flow_rate",
+          "primary_flow_rate"
+        ],
+        [
+          "pressure_out",
+          "pressure_in"
+        ],
+        [
+          "temperature_out",
+          "primary_temperature_in"
+        ]
+      ]
+    },
+    {
+      "predecessor": "primary_heat_exchanger",
+      "successor": "heat_pump",
+      "ports": [
+        [
+          "secondary_temperature_out",
+          "Th_in"
+        ],
+        [
+          "primary_temperature_out",
+          "Ts_in"
+        ],
+        [
+          "secondary_flow_rate",
+          "hot_flow_rate"
+        ],
+        [
+          "primary_flow_rate",
+          "source_flow_rate"
+        ]
+      ]
+    },
+    {
+      "predecessor": "separator",
+      "successor": "injector_splitter",
+      "ports": [
+        [
+          "flow_rate_m3h",
+          "input"
+        ]
+      ]
+    },
+    {
+      "predecessor": "injector_splitter",
+      "successor": "injector_well_1",
+      "ports": [
+        [
+          "output_0",
+          "flow_rate"
+        ]
+      ]
+    },
+    {
+      "predecessor": "heat_pump",
+      "successor": "injector_well_1",
+      "ports": [
+        [
+          "Ts_out",
+          "wellhead_temperature"
+        ]
+      ]
+    },
+    {
+      "predecessor": "primary_heat_exchanger",
+      "successor": "injector_well_1",
+      "ports": [
+        [
+          "pressure_out",
+          "pressure_in"
+        ]
+      ]
+    },
+    {
+      "predecessor": "injector_splitter",
+      "successor": "injector_well_2",
+      "ports": [
+        [
+          "output_1",
+          "flow_rate"
+        ]
+      ]
+    },
+    {
+      "predecessor": "heat_pump",
+      "successor": "injector_well_2",
+      "ports": [
+        [
+          "Ts_out",
+          "wellhead_temperature"
+        ]
+      ]
+    },
+    {
+      "predecessor": "primary_heat_exchanger",
+      "successor": "injector_well_2",
+      "ports": [
+        [
+          "pressure_out",
+          "pressure_in"
+        ]
+      ]
+    }
+  ]
+}

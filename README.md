@@ -26,7 +26,8 @@ uv sync --all-groups
 
 The simulator integration uses the
 [GEMINI Geothermal Suite](https://github.com/GEMINI-Digital-Twin/gemini-geothermal-suite-open),
-which is not included. Clone it into `external/` at the commit I used:
+which is not included. Type checking (`make typecheck`) also needs it. Clone it
+into `external/` at the commit I used:
 
 ```bash
 git clone -b development https://github.com/GEMINI-Digital-Twin/gemini-geothermal-suite-open external/gemini-geothermal-suite-open
